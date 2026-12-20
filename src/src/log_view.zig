@@ -42,7 +42,6 @@ const deltaSeg = vk.deltaSeg;
 const hints = vk.hints;
 const clock = vk.clock;
 
-
 // ---- entry point ---------------------------------------------------------------------------------
 
 pub fn render(lb: *lbk.Logbook, win: vaxis.Window, fa: Allocator, data: Data) void {
@@ -76,7 +75,7 @@ pub fn render(lb: *lbk.Logbook, win: vaxis.Window, fa: Allocator, data: Data) vo
     for (tabs, 0..) |name, i| {
         const label = f(fa, " {s} ", .{name});
         const w = win.gwidth(label);
-        const active = @intFromEnum(lb.tab) == i;
+        const active = @backingInt(lb.tab) == i;
         const rect: Rect = .{ .x = tx, .y = r.y + 1, .w = w, .h = 1 };
         lb.tab_hits[i] = rect;
         draw.fill(win, rect, if (active) theme.glass_hi else bg);
@@ -87,7 +86,7 @@ pub fn render(lb: *lbk.Logbook, win: vaxis.Window, fa: Allocator, data: Data) vo
     const area: Rect = .{ .x = r.x + 3, .y = r.y + 3, .w = r.w - 6, .h = (r.y + r.h - 3) -| (r.y + 3) };
     switch (lb.tab) {
         .dashboard, .trends, .board, .practice => {
-            dashboard.render(@enumFromInt(@intFromEnum(lb.tab)), win, fa, &l, data, area);
+            dashboard.render(@fromBackingInt(@intCast(@backingInt(lb.tab))), win, fa, &l, data, area);
             hints(win, area.x, r.y + r.h - 2, area.w, &.{
                 .{ "g/G", "goal" },
                 .{ "w/W", "window" },

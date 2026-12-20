@@ -39,10 +39,10 @@ pub const Form = struct {
     }
 
     fn step(self: *Form, delta: i8) void {
-        var n: i8 = @intCast(@intFromEnum(self.field));
+        var n: i8 = @intCast(@backingInt(self.field));
         while (true) {
             n = @mod(n + delta, 4);
-            const f: Field = @enumFromInt(@as(u2, @intCast(n)));
+            const f: Field = @fromBackingInt(@intCast(@as(u2, @intCast(n))));
             if (f == .tests and !self.practice) continue; // only exists in practice mode
             self.field = f;
             break;

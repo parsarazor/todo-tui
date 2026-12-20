@@ -137,4 +137,3 @@ pub fn clock(a: Allocator, tz: dates.Tz, t: i64) []const u8 {
     const mins: u64 = @intCast(@divFloor(@mod(t + tz.offset(t), 86400), 60));
     return f(a, "{d:0>2}:{d:0>2}", .{ mins / 60, mins % 60 });
 }
-

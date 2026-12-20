@@ -45,8 +45,8 @@ pub const Logbook = struct {
         if (key.matches(K.escape, .{}) or key.matches('s', .{}) or key.matches('q', .{})) return .close;
 
         if (key.matches(K.tab, .{}) or key.matches(K.tab, .{ .shift = true })) {
-            const i: usize = @intFromEnum(self.tab);
-            self.tab = @enumFromInt(if (key.mods.shift) (i + tab_count - 1) % tab_count else (i + 1) % tab_count);
+            const i: usize = @backingInt(self.tab);
+            self.tab = @fromBackingInt(@intCast(if (key.mods.shift) (i + tab_count - 1) % tab_count else (i + 1) % tab_count));
             return .none;
         }
         if (key.matches('1', .{})) self.tab = .dashboard;
@@ -106,7 +106,6 @@ pub const Logbook = struct {
                 if (key.matches(K.page_down, .{})) self.scroll = @min(self.scroll + self.page, max);
                 if (key.matches(K.home, .{})) self.scroll = 0;
                 if (key.matches(K.end, .{})) self.scroll = max;
-
             },
         }
         return .none;
@@ -117,7 +116,7 @@ pub const Logbook = struct {
         switch (m.button) {
             .left => {
                 for (self.tab_hits, 0..) |r, i| {
-                    if (r.w > 0 and r.contains(m.col, m.row)) self.tab = @enumFromInt(i);
+                    if (r.w > 0 and r.contains(m.col, m.row)) self.tab = @fromBackingInt(@intCast(i));
                 }
                 if (self.tab == .week) for (self.day_hits, 0..) |r, i| {
                     if (r.w > 0 and r.contains(m.col, m.row)) {
