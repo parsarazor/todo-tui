@@ -871,7 +871,7 @@ fn panelDonePrio(v: *const View, box: Rect) void {
 
 // ---- tabs ------------------------------------------------------------------------------------------------------------
 
-const legend_hours = [_]vk.Seg{ .{ .text = "━ last week", .color = theme.p3 } };
+const legend_hours = [_]vk.Seg{.{ .text = "━ last week", .color = theme.p3 }};
 const legend_trend = [_]vk.Seg{
     .{ .text = "━ hours", .kind = .plain },
     .{ .text = "┈ goal", .kind = .dim },

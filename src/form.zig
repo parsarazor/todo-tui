@@ -30,8 +30,8 @@ pub const Form = struct {
     }
 
     fn step(self: *Form, delta: i8) void {
-        const n: i8 = @intCast(@intFromEnum(self.field));
-        self.field = @enumFromInt(@as(u2, @intCast(@mod(n + delta, 3))));
+        const n: i8 = @intCast(@backingInt(self.field));
+        self.field = @fromBackingInt(@intCast(@as(u2, @intCast(@mod(n + delta, 3)))));
     }
 
     /// Pasted text goes into the focused field as one line.

@@ -17,10 +17,10 @@ pub const Zone = enum(u3) {
     pub const count = 6;
 
     pub fn fromIndex(i: usize) Zone {
-        return @enumFromInt(i);
+        return @fromBackingInt(@intCast(i));
     }
     pub fn index(self: Zone) usize {
-        return @intFromEnum(self);
+        return @backingInt(self);
     }
     pub fn isMatrix(self: Zone) bool {
         return self.index() < 4;
